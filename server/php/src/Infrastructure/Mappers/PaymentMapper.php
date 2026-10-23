@@ -11,6 +11,7 @@ use OnlinePayments\ExampleApp\Application\DTOs\Payment\RequestDto;
 use OnlinePayments\ExampleApp\Application\DTOs\Payment\ResponseDto;
 use OnlinePayments\ExampleApp\Application\Extensions\Models\CountryExtension;
 use OnlinePayments\Sdk\Domain\Address as SdkAddress;
+use OnlinePayments\Sdk\Domain\AddressPersonal as SdkAddressPersonal;
 use OnlinePayments\Sdk\Domain\AmountOfMoney as SdkAmountOfMoney;
 use OnlinePayments\Sdk\Domain\Card as SdkCard;
 use OnlinePayments\Sdk\Domain\CardPaymentMethodSpecificInput as SdkCardPaymentSpecificInput;
@@ -62,7 +63,7 @@ final class PaymentMapper
 
         if ($requestDto->shippingAddress !== null) {
             $shipping = new SdkShipping();
-            $shippingAddress = new SdkAddress();
+            $shippingAddress = new SdkAddressPersonal();
 
             $shippingAddress->setCity($requestDto->shippingAddress->city ?? null);
             $shippingAddress->setCountryCode(

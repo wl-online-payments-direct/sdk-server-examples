@@ -13,7 +13,7 @@ final class PaymentProduct771SpecificOutputMapper
         }
 
         return new PaymentProduct771SpecificOutput(
-            mandateReference: $response->MandateReference ?? null
+            mandateReference: $response->mandateReference ?? null
         );
     }
 }

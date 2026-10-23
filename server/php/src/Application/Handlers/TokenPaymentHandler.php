@@ -14,6 +14,7 @@ final readonly class TokenPaymentHandler implements PaymentMethodHandlerInterfac
         private PaymentClientInterface $paymentClient
     ) {}
 
+    #[\Override]
     public function getSupportedMethod(): PaymentMethodType
     {
         return PaymentMethodType::TOKEN;
@@ -22,6 +23,7 @@ final readonly class TokenPaymentHandler implements PaymentMethodHandlerInterfac
     /**
      * @throws \Exception
      */
+    #[\Override]
     public function handle(RequestDto $requestDto): ResponseDto
     {
         return $this->paymentClient->createPayment($requestDto);

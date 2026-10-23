@@ -19,6 +19,7 @@ final readonly class CreditCardPaymentHandler implements PaymentMethodHandlerInt
     {
     }
 
+    #[\Override]
     public function getSupportedMethod(): PaymentMethodType
     {
         return PaymentMethodType::CREDIT_CARD;
@@ -27,6 +28,7 @@ final readonly class CreditCardPaymentHandler implements PaymentMethodHandlerInt
     /**
      * @throws \Exception
      */
+    #[\Override]
     public function handle(CreatePaymentRequestDto $requestDto): ResponseDto
     {
         $getPaymentProductIdResponse = $this->serviceClient->getPaymentProductId(new GetPaymentProductIdRequest($requestDto->card->number));

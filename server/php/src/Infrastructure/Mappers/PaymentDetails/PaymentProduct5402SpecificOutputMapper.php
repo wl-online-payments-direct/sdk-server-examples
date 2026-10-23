@@ -13,7 +13,7 @@ final class PaymentProduct5402SpecificOutputMapper
         }
 
         return new PaymentProduct5402SpecificOutput(
-            brand: $response->Brand ?? null
+            brand: $response->brand ?? null
         );
     }
 }

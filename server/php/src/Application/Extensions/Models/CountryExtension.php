@@ -6,7 +6,7 @@ use OnlinePayments\ExampleApp\Application\Domain\Enums\Common\Country;
 
 class CountryExtension
 {
-    private const COUNTRY_ISO_CODES = [
+    private const array COUNTRY_ISO_CODES = [
         Country::England->value => 'GB',
         Country::Germany->value => 'DE',
         Country::France->value  => 'FR',

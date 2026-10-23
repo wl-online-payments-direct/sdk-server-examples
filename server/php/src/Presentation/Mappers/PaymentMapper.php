@@ -11,7 +11,7 @@ use OnlinePayments\ExampleApp\Presentation\Models\Payment\Response;
 
 final class PaymentMapper
 {
-    private const SMALLEST_UNIT = 100;
+    private const int SMALLEST_UNIT = 100;
 
     public static function map(Request $request): RequestDto
     {

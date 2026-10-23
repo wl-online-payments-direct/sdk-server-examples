@@ -22,6 +22,7 @@ final readonly class PaymentLinkClient implements PaymentLinkClientInterface
     /**
      * @throws \Throwable
      */
+    #[\Override]
     public function createPaymentLink(RequestDto $requestDto): ResponseDto
     {
         try {

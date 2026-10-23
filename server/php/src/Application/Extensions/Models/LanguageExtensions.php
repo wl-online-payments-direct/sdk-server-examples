@@ -7,7 +7,7 @@ use OnlinePayments\ExampleApp\Application\Domain\Enums\Common\Language;
 
 class LanguageExtensions
 {
-    private const LANGUAGE_ISO_CODES = [
+    private const array LANGUAGE_ISO_CODES = [
         Language::English->value => 'en',
         Language::German->value => 'de',
         Language::French->value => 'fr',

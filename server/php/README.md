@@ -17,7 +17,7 @@ Update `merchantId`, `apiKey`, `apiSecret`, `apiEndpoint` and `allowedOrigin` wi
 
 ```markdown
 Prerequisites:
-- PHP 8.2+
+- PHP 8.3+
 - [Git](https://git-scm.com/)
 ``` 
 

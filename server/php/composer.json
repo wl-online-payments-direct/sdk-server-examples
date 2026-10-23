@@ -1,14 +1,22 @@
 {
   "name": "onlinepayments/php-sdk-example-app",
   "require": {
-    "php": ">=8.2",
-    "vlucas/phpdotenv": "^5.6",
-    "monolog/monolog": "^3.0.0",
-    "wl-online-payments-direct/sdk-php": "^8.0.1",
+    "php": ">=8.3",
+    "vlucas/phpdotenv": "^5.7",
+    "monolog/monolog": "^3.12",
+    "wl-online-payments-direct/sdk-php": "^12.0",
     "slim/slim": "^4.15",
-    "slim/psr7": "^1.7",
-    "php-di/php-di": "^7.0",
-    "ext-curl": "*"
+    "slim/psr7": "^1.8",
+    "php-di/php-di": "^7.1",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-zlib": "*"
+  },
+  "config": {
+    "platform": {
+      "php": "8.3"
+    }
   },
   "autoload": {
     "psr-4": {

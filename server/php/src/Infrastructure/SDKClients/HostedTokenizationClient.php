@@ -22,6 +22,7 @@ final readonly class HostedTokenizationClient implements HostedTokenizationClien
     /**
      * @throws \Throwable
      */
+    #[\Override]
     public function initHostedTokenization(): ResponseDto
     {
         try {

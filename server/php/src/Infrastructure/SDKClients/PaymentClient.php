@@ -31,6 +31,7 @@ final readonly class PaymentClient implements PaymentClientInterface
     /**
      * @throws \Throwable
      */
+    #[\Override]
     public function createPayment(RequestDto $requestDto): ResponseDto
     {
         try {
@@ -63,6 +64,7 @@ final readonly class PaymentClient implements PaymentClientInterface
     /**
      * @throws SdkException
      */
+    #[\Override]
     public function getPaymentDetailsById(string $id): ?GetPaymentDetailsResponseDto
     {
         try {
@@ -87,6 +89,7 @@ final readonly class PaymentClient implements PaymentClientInterface
     /**
      * @throws \Exception
      */
+    #[\Override]
     public function cancelPayment(AdditionalPaymentActionsRequestDto $requestDto): AdditionalPaymentActionsResponseDto
     {
         try {
@@ -116,6 +119,7 @@ final readonly class PaymentClient implements PaymentClientInterface
     /**
      * @throws \Exception
      */
+    #[\Override]
     public function capturePayment(AdditionalPaymentActionsRequestDto $requestDto): AdditionalPaymentActionsResponseDto
     {
         try {
@@ -146,6 +150,7 @@ final readonly class PaymentClient implements PaymentClientInterface
     /**
      * @throws \Exception
      */
+    #[\Override]
     public function refundPayment(AdditionalPaymentActionsRequestDto $requestDto): AdditionalPaymentActionsResponseDto
     {
         try {

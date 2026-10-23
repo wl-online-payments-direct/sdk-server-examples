@@ -17,6 +17,7 @@ readonly class PaymentLinkService implements PaymentLinkServiceInterface
     /**
      * @throws Exception
      */
+    #[\Override]
     public function createPaymentLink(RequestDto $requestDto): ResponseDto
     {
         $responseDto = $this->paymentLinkClient->createPaymentLink($requestDto);

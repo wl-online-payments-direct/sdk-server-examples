@@ -6,9 +6,9 @@ use OnlinePayments\ExampleApp\Application\Extensions\Models\CountryExtension;
 
 class IbanRules
 {
-    private const BASIC_IBAN_REGEX = '/^[A-Z]{2}\d{2}[A-Z0-9]+$/';
+    private const string BASIC_IBAN_REGEX = '/^[A-Z]{2}\d{2}[A-Z0-9]+$/';
 
-    private const IBAN_LENGTHS = [
+    private const array IBAN_LENGTHS = [
         'FR' => 27,
         'DE' => 22,
         'GB' => 22,

@@ -26,6 +26,7 @@ readonly class PaymentService implements PaymentServiceInterface
     /**
      * @throws ValidationException
      */
+    #[\Override]
     public function createPayment(CreatePaymentRequestDto $requestDto): CreatePaymentResponseDto
     {
         $handler = null;
@@ -46,6 +47,7 @@ readonly class PaymentService implements PaymentServiceInterface
         return $handler->handle($requestDto);
     }
 
+    #[\Override]
     public function getPaymentDetailsById(string $id): GetPaymentDetailsResponseDto
     {
         return $this->paymentClient->getPaymentDetailsById($id);
@@ -54,6 +56,7 @@ readonly class PaymentService implements PaymentServiceInterface
     /**
      * @throws Exception
      */
+    #[\Override]
     public function capturePayment(RequestDto $requestDto): ResponseDto
     {
         return $this->paymentClient->capturePayment($requestDto);
@@ -62,6 +65,7 @@ readonly class PaymentService implements PaymentServiceInterface
     /**
      * @throws Exception
      */
+    #[\Override]
     public function refundPayment(RequestDto $requestDto): ResponseDto
     {
         return $this->paymentClient->refundPayment($requestDto);
@@ -70,6 +74,7 @@ readonly class PaymentService implements PaymentServiceInterface
     /**
      * @throws Exception
      */
+    #[\Override]
     public function cancelPayment(RequestDto $requestDto): ResponseDto
     {
         return $this->paymentClient->cancelPayment($requestDto);

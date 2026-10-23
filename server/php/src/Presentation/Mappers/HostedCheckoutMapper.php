@@ -13,7 +13,7 @@ use OnlinePayments\ExampleApp\Presentation\Models\GetPaymentByHostedCheckoutId\R
 
 class HostedCheckoutMapper
 {
-    private const SMALLEST_UNIT = 100;
+    private const int SMALLEST_UNIT = 100;
 
     public static function map(CreateHostedCheckoutRequest $request): CreateHostedCheckoutRequestDto
     {

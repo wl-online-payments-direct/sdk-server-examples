@@ -13,10 +13,10 @@ final class PaymentProduct5500SpecificOutputMapper
         }
 
         return new PaymentProduct5500SpecificOutput(
-            paymentReference: $response->PaymentReference ?? null,
-            paymentEndDate: $response->PaymentEndDate ?? null,
-            paymentStartDate: $response->PaymentStartDate ?? null,
-            entityId: $response->EntityId ?? null
+            paymentReference: $response->paymentReference ?? null,
+            paymentEndDate: $response->paymentEndDate ?? null,
+            paymentStartDate: $response->paymentStartDate ?? null,
+            entityId: $response->entityId ?? null
         );
     }
 }

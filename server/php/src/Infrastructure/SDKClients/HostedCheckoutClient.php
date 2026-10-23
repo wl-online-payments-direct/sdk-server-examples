@@ -21,6 +21,7 @@ final readonly class HostedCheckoutClient implements HostedCheckoutClientInterfa
     /**
      * @throws \Throwable
      */
+    #[\Override]
     public function createHostedCheckout(CreateHostedCheckoutRequestDto $requestDto): CreateHostedCheckoutResponseDto
     {
         try{
@@ -46,6 +47,7 @@ final readonly class HostedCheckoutClient implements HostedCheckoutClientInterfa
         }
     }
 
+    #[\Override]
     public function getPaymentByHostedCheckoutId(string $id): ?GetPaymentByHostedCheckoutIdResponseDto
     {
         try {

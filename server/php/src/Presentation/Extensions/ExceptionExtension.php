@@ -4,6 +4,7 @@ namespace OnlinePayments\ExampleApp\Presentation\Extensions;
 
 use OnlinePayments\Sdk\Domain\APIError;
 use OnlinePayments\Sdk\ReferenceException;
+use OnlinePayments\Sdk\ResponseException;
 use Throwable;
 
 final class ExceptionExtension
@@ -53,6 +54,28 @@ final class ExceptionExtension
         }
 
         return null;
+    }
+
+    public static function extractApiErrorContext(Throwable $ex): array
+    {
+        if (!$ex instanceof ResponseException || ($ex->getErrors() === [] && empty($ex->getErrorId()))) {
+            return [];
+        }
+
+        return [
+            'httpStatusCode' => $ex->getHttpStatusCode(),
+            'errorId' => $ex->getErrorId(),
+            'errors' => array_map(
+                fn(APIError $error) => array_filter([
+                    'errorCode' => $error->errorCode,
+                    'id' => $error->id,
+                    'category' => $error->category,
+                    'propertyName' => $error->propertyName,
+                    'message' => $error->message,
+                ], fn($value) => $value !== null),
+                $ex->getErrors()
+            ),
+        ];
     }
 
     public static function extractMessageFromReferenceException(ReferenceException $ex): ?string

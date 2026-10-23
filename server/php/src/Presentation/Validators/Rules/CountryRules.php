@@ -6,7 +6,7 @@ use OnlinePayments\ExampleApp\Application\Domain\Enums\Common\Country;
 
 class CountryRules
 {
-    private const SUPPORTED_COUNTRIES = [
+    private const array SUPPORTED_COUNTRIES = [
         Country::England,
         Country::France,
         Country::Germany

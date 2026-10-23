@@ -13,9 +13,9 @@ final class SepaDirectDebitPaymentMethodSpecificOutputMapper
         }
 
         return new SepaDirectDebitPaymentMethodSpecificOutput(
-            paymentProductId: $response->PaymentProductId ?? null,
-            fraudResults: FraudResultsMapper::mapFromSdkResponse($response->FraudResults ?? null),
-            paymentProduct771SpecificOutput: PaymentProduct771SpecificOutputMapper::mapFromSdkResponse($response->PaymentProduct771SpecificOutput ?? null)
+            paymentProductId: $response->paymentProductId ?? null,
+            fraudResults: FraudResultsMapper::mapFromSdkResponse($response->fraudResults ?? null),
+            paymentProduct771SpecificOutput: PaymentProduct771SpecificOutputMapper::mapFromSdkResponse($response->paymentProduct771SpecificOutput ?? null)
         );
     }
 }

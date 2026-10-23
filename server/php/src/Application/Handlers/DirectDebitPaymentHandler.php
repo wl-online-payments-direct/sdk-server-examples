@@ -11,7 +11,7 @@ use OnlinePayments\ExampleApp\Application\Interfaces\SDKClients\PaymentClientInt
 
 final readonly class DirectDebitPaymentHandler implements PaymentMethodHandlerInterface
 {
-    private const DIRECT_DEBIT_PRODUCT_ID = 771;
+    private const int DIRECT_DEBIT_PRODUCT_ID = 771;
 
     public function __construct(
         private PaymentClientInterface $paymentClient,
@@ -20,11 +20,13 @@ final readonly class DirectDebitPaymentHandler implements PaymentMethodHandlerIn
     {
     }
 
+    #[\Override]
     public function getSupportedMethod(): PaymentMethodType
     {
         return PaymentMethodType::DIRECT_DEBIT;
     }
 
+    #[\Override]
     public function handle(RequestDto $requestDto): ResponseDto
     {
         $existingMandate = null;

@@ -16,6 +16,7 @@ readonly class HostedTokenizationService implements HostedTokenizationServiceInt
     /**
      * @throws Exception
      */
+    #[\Override]
     public function initHostedTokenization(): ResponseDto
     {
         return $this->hostedTokenizationClient->initHostedTokenization();

@@ -24,6 +24,7 @@ readonly class MandateClient implements MandateClientInterface
     /**
      * @throws \Exception
      */
+    #[\Override]
     public function createMandate(RequestDto $requestDto): Mandate
     {
         try {
@@ -49,6 +50,7 @@ readonly class MandateClient implements MandateClientInterface
     /**
      * @throws SdkException
      */
+    #[\Override]
     public function getMandate(?string $existingUniqueMandateReference): ?GetMandateResponseDto
     {
         try {

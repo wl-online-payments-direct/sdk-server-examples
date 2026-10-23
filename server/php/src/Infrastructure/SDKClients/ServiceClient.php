@@ -23,6 +23,7 @@ final readonly class ServiceClient implements ServiceClientInterface
     /**
      * @throws SdkException
      */
+    #[\Override]
     public function getPaymentProductId(GetPaymentProductIdRequest $requestDto): GetPaymentProductIdResponse
     {
         try {

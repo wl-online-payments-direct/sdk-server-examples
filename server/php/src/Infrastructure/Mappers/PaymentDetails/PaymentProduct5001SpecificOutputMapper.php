@@ -13,11 +13,11 @@ final class PaymentProduct5001SpecificOutputMapper
         }
 
         return new PaymentProduct5001SpecificOutput(
-            liability: $response->Liability ?? null,
-            accountNumber: $response->AccountNumber ?? null,
-            authorisationCode: $response->AuthorisationCode ?? null,
-            operationCode: $response->OperationCode ?? null,
-            mobilePhoneNumber: $response->MobilePhoneNumber ?? null
+            liability: $response->liability ?? null,
+            accountNumber: $response->accountNumber ?? null,
+            authorisationCode: $response->authorisationCode ?? null,
+            operationCode: $response->operationCode ?? null,
+            mobilePhoneNumber: $response->mobilePhoneNumber ?? null
         );
     }
 }

@@ -14,9 +14,9 @@ final class ExternalTokenLinkedMapper
         }
 
         $dto = new ExternalTokenLinkedDto();
-        $dto->computedToken = $response?->computedToken ?? null;
-        $dto->generatedToken = $response?->generatedToken ?? null;
-        $dto->gtsComputedToken = $response?->gtsComputedToken ?? null;
+        $dto->computedToken = $response->ComputedToken ?? null;
+        $dto->generatedToken = $response->GeneratedToken ?? null;
+        $dto->gtsComputedToken = $response->GTSComputedToken ?? null;
 
         return $dto;
     }

@@ -5,11 +5,11 @@ use OnlinePayments\ExampleApp\Application\Domain\Enums\Common\Country;
 
 class ZipRules
 {
-    private const UK_POSTCODE_REGEX = '/^([Gg][Ii][Rr]\s?0[Aa]{2}|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-HJ-Ya-hj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-HJ-Ya-hj-y][0-9][A-Za-z]?))))\s?[0-9][A-Za-z]{2}))$/';
+    private const string UK_POSTCODE_REGEX = '/^([Gg][Ii][Rr]\s?0[Aa]{2}|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-HJ-Ya-hj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-HJ-Ya-hj-y][0-9][A-Za-z]?))))\s?[0-9][A-Za-z]{2}))$/';
 
-    private const FRANCE_ZIP_REGEX = '/^(?:0[1-9]|[1-8]\d|9[0-5]|97[1-8]|98\d)\d{3}$/';
+    private const string FRANCE_ZIP_REGEX = '/^(?:0[1-9]|[1-8]\d|9[0-5]|97[1-8]|98\d)\d{3}$/';
 
-    private const GERMANY_ZIP_REGEX = '/^(0[1-9]\d{3}|[1-9]\d{4})$/';
+    private const string GERMANY_ZIP_REGEX = '/^(0[1-9]\d{3}|[1-9]\d{4})$/';
 
     public static function validateZipForCountry(?string $zip, Country $country): array
     {

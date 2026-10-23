@@ -4,6 +4,7 @@ namespace OnlinePayments\ExampleApp\Presentation\Middleware;
 
 use Fig\Http\Message\StatusCodeInterface;
 use OnlinePayments\ExampleApp\Application\Exceptions\SdkException;
+use OnlinePayments\ExampleApp\Presentation\Extensions\ExceptionExtension;
 use OnlinePayments\ExampleApp\Presentation\Models\Errors\SystemErrorResponse;
 use OnlinePayments\ExampleApp\Presentation\Models\Errors\ValidationErrorResponse;
 use OnlinePayments\ExampleApp\Presentation\Extensions\ResponseExtension;
@@ -30,7 +31,13 @@ final readonly class GlobalExceptionMiddleware
 
             return ResponseExtension::toSlim($responseFromHandler);
         } catch (\Throwable $ex) {
-            $this->logger->error('Exception occurred while processing request.', ['exception' => $ex]);
+            $context = ['exception' => $ex];
+            $apiError = ExceptionExtension::extractApiErrorContext($ex);
+            if ($apiError !== []) {
+                $context['apiError'] = $apiError;
+            }
+
+            $this->logger->error('Exception occurred while processing request.', $context);
 
             [$statusCode, $errorResponse] = $this->mapExceptionToResponse($ex);
 

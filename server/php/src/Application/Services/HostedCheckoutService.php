@@ -14,6 +14,7 @@ readonly class HostedCheckoutService implements HostedCheckoutServiceInterface
         private HostedCheckoutClientInterface $hostedCheckoutClient
     ) {}
 
+    #[\Override]
     public function createHostedCheckout(CreateHostedCheckoutRequestDto $requestDto): CreateHostedCheckoutResponseDto
     {
         $responseDto = $this->hostedCheckoutClient->createHostedCheckout($requestDto);
@@ -24,6 +25,7 @@ readonly class HostedCheckoutService implements HostedCheckoutServiceInterface
         return $responseDto;
     }
 
+    #[\Override]
     public function getPaymentByHostedCheckoutId(string $id): GetPaymentByHostedCheckoutIdResponseDto
     {
         return $this->hostedCheckoutClient->getPaymentByHostedCheckoutId($id);
