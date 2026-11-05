@@ -1,5 +1,5 @@
 onlinePayments.api.integrator: INTEGRATOR
-onlinePayments.api.endpoint.host: payment.preprod.direct.worldline-solutions.com
+onlinePayments.api.endpoint.host: payment.direct.ecom.preprod.worldline-solutions.com
 onlinePayments.api.endpoint.scheme: https
 onlinePayments.api.endpoint.port: -1
 onlinePayments.api.connectTimeout: 5
