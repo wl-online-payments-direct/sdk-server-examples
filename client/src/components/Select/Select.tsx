@@ -3,13 +3,13 @@ import './select.scss';
 
 type Option = {
     label: string;
-    value: string;
+    value: string | null;
     disabled?: boolean;
 };
 
 type Props = {
     label?: string;
-    value?: string;
+    value?: string | null;
     options?: Option[];
     onChange: (value: string) => void;
     className?: string;
@@ -23,9 +23,9 @@ const Select = ({ label, value, options, onChange, className = '' }: Props) => {
     return (
         <label className={`wl-select ${className ?? ''}`}>
             {label && <span>{label}</span>}
-            <select className="wlp-select" onChange={handleChange} defaultValue={value}>
+            <select className="wlp-select" onChange={handleChange} defaultValue={value ?? undefined}>
                 {options?.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <option key={option.value ?? option.label} value={option.value ?? undefined}>
                         {option.label}
                     </option>
                 ))}

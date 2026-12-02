@@ -1,6 +1,8 @@
 source "https://rubygems.org"
 
 gem "rails", "~> 7.2.3"
+gem "websocket-driver", ">= 0.9.1"
+gem "websocket-extensions", ">= 0.2.0"
 gem "puma", ">= 5.0"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
