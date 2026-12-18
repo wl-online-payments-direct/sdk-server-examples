@@ -1,5 +1,5 @@
 # Base PHP image
-FROM php:8.3.36-cli
+FROM php:8.3.38-cli
 
 # Set working directory
 WORKDIR /app
